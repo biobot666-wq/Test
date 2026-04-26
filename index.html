@@ -132,15 +132,180 @@
     background: transparent;
     border-color: rgba(255,255,255,0.25);
   }
+
+  .scene {
+    position: relative;
+    width: min(560px, 94vw);
+    height: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .weather {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    transition: opacity 0.9s ease;
+  }
+  .weather.sunshine { opacity: 0; }
+  .scene.celebrating .weather.storm    { opacity: 0; }
+  .scene.celebrating .weather.sunshine { opacity: 1; }
+  .ball-wrap { z-index: 2; }
+
+  .cloud {
+    position: absolute;
+    filter: drop-shadow(0 4px 10px rgba(0,0,0,0.45));
+    animation: drift 7s ease-in-out infinite;
+  }
+  .cloud-1 { top: 2%;    left: 1%;   width: 120px; animation-delay: 0s; }
+  .cloud-2 { top: 10%;   right: 2%;  width: 96px;  animation-delay: -2s; }
+  .cloud-3 { bottom: 12%; left: -1%; width: 110px; animation-delay: -4s; }
+  .cloud-4 { bottom: 2%;  right: 1%; width: 92px;  animation-delay: -5s; }
+  @keyframes drift {
+    0%,100% { transform: translateX(0); }
+    50%     { transform: translateX(10px); }
+  }
+
+  .lightning {
+    position: absolute;
+    width: 30px;
+    opacity: 0;
+    filter: drop-shadow(0 0 12px rgba(255, 240, 130, 0.95));
+    animation: flash 5s linear infinite;
+  }
+  .lightning-1 { top: 16%; left: 18%; animation-delay: 0.4s; }
+  .lightning-2 { top: 20%; right: 20%; animation-delay: 2.7s; }
+  @keyframes flash {
+    0%, 91%, 95%, 100% { opacity: 0; }
+    92%, 94%           { opacity: 1; }
+  }
+
+  .sun {
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 440px; height: 440px;
+    transform: translate(-50%, -50%);
+    z-index: 0;
+    filter: drop-shadow(0 0 30px rgba(255, 200, 100, 0.55));
+  }
+  .sun .rays {
+    transform-origin: center;
+    animation: spin 28s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .flower {
+    position: absolute;
+    width: 46px;
+    z-index: 3;
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,0.35));
+    animation: bob 3.2s ease-in-out infinite;
+  }
+  .flower-1 { top: 4%;    left: 14%;  animation-delay: 0s;    }
+  .flower-2 { top: 12%;   right: 12%; animation-delay: -0.7s; }
+  .flower-3 { bottom: 10%; left: 8%;  animation-delay: -1.4s; }
+  .flower-4 { bottom: 2%;  right: 14%; animation-delay: -2.1s; }
+  .flower-5 { top: 48%;   left: 1%;   animation-delay: -1.0s; }
+  .flower-6 { top: 48%;   right: 1%;  animation-delay: -1.8s; }
+  @keyframes bob {
+    0%,100% { transform: translateY(0) rotate(-6deg); }
+    50%     { transform: translateY(-7px) rotate(6deg); }
+  }
 </style>
 </head>
 <body>
   <h1>✦ Шар Предсказаний ✦</h1>
 
-  <div class="ball-wrap" id="ballWrap">
-    <div class="ball">
-      <div class="window" id="window">
-        <span class="triangle" id="windowText">?</span>
+  <div class="scene" id="scene">
+    <div class="weather storm">
+      <svg class="cloud cloud-1" viewBox="0 0 110 60" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="30" cy="38" rx="22" ry="14" fill="#3a3450"/>
+        <ellipse cx="78" cy="38" rx="22" ry="14" fill="#3a3450"/>
+        <ellipse cx="55" cy="28" rx="28" ry="20" fill="#4d4569"/>
+        <ellipse cx="55" cy="46" rx="42" ry="9" fill="#2a2540"/>
+      </svg>
+      <svg class="cloud cloud-2" viewBox="0 0 110 60" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="30" cy="38" rx="22" ry="14" fill="#3a3450"/>
+        <ellipse cx="78" cy="38" rx="22" ry="14" fill="#3a3450"/>
+        <ellipse cx="55" cy="28" rx="28" ry="20" fill="#4d4569"/>
+        <ellipse cx="55" cy="46" rx="42" ry="9" fill="#2a2540"/>
+      </svg>
+      <svg class="cloud cloud-3" viewBox="0 0 110 60" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="30" cy="38" rx="22" ry="14" fill="#3a3450"/>
+        <ellipse cx="78" cy="38" rx="22" ry="14" fill="#3a3450"/>
+        <ellipse cx="55" cy="28" rx="28" ry="20" fill="#4d4569"/>
+        <ellipse cx="55" cy="46" rx="42" ry="9" fill="#2a2540"/>
+      </svg>
+      <svg class="cloud cloud-4" viewBox="0 0 110 60" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="30" cy="38" rx="22" ry="14" fill="#3a3450"/>
+        <ellipse cx="78" cy="38" rx="22" ry="14" fill="#3a3450"/>
+        <ellipse cx="55" cy="28" rx="28" ry="20" fill="#4d4569"/>
+        <ellipse cx="55" cy="46" rx="42" ry="9" fill="#2a2540"/>
+      </svg>
+      <svg class="lightning lightning-1" viewBox="0 0 28 80" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="16,0 4,38 13,38 8,80 24,32 14,32 22,0" fill="#fff5b3" stroke="#ffe96a" stroke-width="1" stroke-linejoin="round"/>
+      </svg>
+      <svg class="lightning lightning-2" viewBox="0 0 28 80" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="16,0 4,38 13,38 8,80 24,32 14,32 22,0" fill="#fff5b3" stroke="#ffe96a" stroke-width="1" stroke-linejoin="round"/>
+      </svg>
+    </div>
+
+    <div class="weather sunshine">
+      <svg class="sun" viewBox="-100 -100 200 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="sunCore">
+            <stop offset="0%"   stop-color="#fff8c8"/>
+            <stop offset="55%"  stop-color="#ffd96a"/>
+            <stop offset="100%" stop-color="#ff9d3a"/>
+          </radialGradient>
+        </defs>
+        <g class="rays" fill="#ffd060" opacity="0.9">
+          <polygon points="0,-92 6,-58 -6,-58"/>
+          <polygon points="0,-92 6,-58 -6,-58" transform="rotate(30)"/>
+          <polygon points="0,-92 6,-58 -6,-58" transform="rotate(60)"/>
+          <polygon points="0,-92 6,-58 -6,-58" transform="rotate(90)"/>
+          <polygon points="0,-92 6,-58 -6,-58" transform="rotate(120)"/>
+          <polygon points="0,-92 6,-58 -6,-58" transform="rotate(150)"/>
+          <polygon points="0,-92 6,-58 -6,-58" transform="rotate(180)"/>
+          <polygon points="0,-92 6,-58 -6,-58" transform="rotate(210)"/>
+          <polygon points="0,-92 6,-58 -6,-58" transform="rotate(240)"/>
+          <polygon points="0,-92 6,-58 -6,-58" transform="rotate(270)"/>
+          <polygon points="0,-92 6,-58 -6,-58" transform="rotate(300)"/>
+          <polygon points="0,-92 6,-58 -6,-58" transform="rotate(330)"/>
+        </g>
+        <circle r="50" fill="url(#sunCore)"/>
+      </svg>
+      <svg class="flower flower-1" viewBox="-30 -30 60 60" xmlns="http://www.w3.org/2000/svg">
+        <g fill="#ff8fc7"><ellipse cx="0" cy="-16" rx="9" ry="13"/><ellipse cx="0" cy="-16" rx="9" ry="13" transform="rotate(72)"/><ellipse cx="0" cy="-16" rx="9" ry="13" transform="rotate(144)"/><ellipse cx="0" cy="-16" rx="9" ry="13" transform="rotate(216)"/><ellipse cx="0" cy="-16" rx="9" ry="13" transform="rotate(288)"/></g>
+        <circle r="7" fill="#ffe98a"/>
+      </svg>
+      <svg class="flower flower-2" viewBox="-30 -30 60 60" xmlns="http://www.w3.org/2000/svg">
+        <g fill="#ffd96a"><ellipse cx="0" cy="-16" rx="9" ry="13"/><ellipse cx="0" cy="-16" rx="9" ry="13" transform="rotate(72)"/><ellipse cx="0" cy="-16" rx="9" ry="13" transform="rotate(144)"/><ellipse cx="0" cy="-16" rx="9" ry="13" transform="rotate(216)"/><ellipse cx="0" cy="-16" rx="9" ry="13" transform="rotate(288)"/></g>
+        <circle r="7" fill="#ff8fc7"/>
+      </svg>
+      <svg class="flower flower-3" viewBox="-30 -30 60 60" xmlns="http://www.w3.org/2000/svg">
+        <g fill="#c8a8ff"><ellipse cx="0" cy="-16" rx="9" ry="13"/><ellipse cx="0" cy="-16" rx="9" ry="13" transform="rotate(72)"/><ellipse cx="0" cy="-16" rx="9" ry="13" transform="rotate(144)"/><ellipse cx="0" cy="-16" rx="9" ry="13" transform="rotate(216)"/><ellipse cx="0" cy="-16" rx="9" ry="13" transform="rotate(288)"/></g>
+        <circle r="7" fill="#ffe98a"/>
+      </svg>
+      <svg class="flower flower-4" viewBox="-30 -30 60 60" xmlns="http://www.w3.org/2000/svg">
+        <g fill="#ffffff"><ellipse cx="0" cy="-16" rx="9" ry="13"/><ellipse cx="0" cy="-16" rx="9" ry="13" transform="rotate(72)"/><ellipse cx="0" cy="-16" rx="9" ry="13" transform="rotate(144)"/><ellipse cx="0" cy="-16" rx="9" ry="13" transform="rotate(216)"/><ellipse cx="0" cy="-16" rx="9" ry="13" transform="rotate(288)"/></g>
+        <circle r="7" fill="#ffd060"/>
+      </svg>
+      <svg class="flower flower-5" viewBox="-30 -30 60 60" xmlns="http://www.w3.org/2000/svg">
+        <g fill="#ffae5a"><ellipse cx="0" cy="-16" rx="9" ry="13"/><ellipse cx="0" cy="-16" rx="9" ry="13" transform="rotate(72)"/><ellipse cx="0" cy="-16" rx="9" ry="13" transform="rotate(144)"/><ellipse cx="0" cy="-16" rx="9" ry="13" transform="rotate(216)"/><ellipse cx="0" cy="-16" rx="9" ry="13" transform="rotate(288)"/></g>
+        <circle r="7" fill="#ffe98a"/>
+      </svg>
+      <svg class="flower flower-6" viewBox="-30 -30 60 60" xmlns="http://www.w3.org/2000/svg">
+        <g fill="#ffb6d2"><ellipse cx="0" cy="-16" rx="9" ry="13"/><ellipse cx="0" cy="-16" rx="9" ry="13" transform="rotate(72)"/><ellipse cx="0" cy="-16" rx="9" ry="13" transform="rotate(144)"/><ellipse cx="0" cy="-16" rx="9" ry="13" transform="rotate(216)"/><ellipse cx="0" cy="-16" rx="9" ry="13" transform="rotate(288)"/></g>
+        <circle r="7" fill="#ffe98a"/>
+      </svg>
+    </div>
+
+    <div class="ball-wrap" id="ballWrap">
+      <div class="ball">
+        <div class="window" id="window">
+          <span class="triangle" id="windowText">?</span>
+        </div>
       </div>
     </div>
   </div>
@@ -190,6 +355,7 @@
   const windowEl = document.getElementById("window");
   const windowText = document.getElementById("windowText");
   const panel = document.getElementById("panel");
+  const scene = document.getElementById("scene");
 
   function setBall(text, big = false) {
     windowEl.classList.add("fade");
@@ -281,6 +447,7 @@
   function reveal() {
     const p = pickPrincess();
     setBall(`Ты — ${p.name}`);
+    scene.classList.add("celebrating");
     showPanel(`
       <button class="restart" id="restartBtn">Спросить заново</button>
     `);
@@ -290,6 +457,7 @@
   function restart() {
     state.step = 0;
     state.color = state.hair = state.animal = null;
+    scene.classList.remove("celebrating");
     hidePanel();
     setBall("?", true);
   }
